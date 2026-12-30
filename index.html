@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent Calculator Nigeria — Total Move-In Cost, Agency &amp; Legal Fees</title>
+<meta name="description" content="Free rent calculator for Nigeria. Work out your total move-in cost: advance rent, agency and legal fees, refundable caution deposit, service charge, monthly equivalent and rent-to-income ratio.">
+<link rel="canonical" href="https://rent-calculator-nigeria.pages.dev/">
+<!-- TODO: Add the single Google Search Console site-verification meta tag here once Zain's Search Console property is created. Do not invent a tag. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rent Calculator Nigeria — Total Move-In Cost">
+<meta property="og:description" content="Advance rent + agency, legal, caution and service charge, split into refundable and non-refundable totals, with monthly equivalent and affordability check.">
+<meta property="og:image" content="https://rent-calculator-nigeria.pages.dev/og.svg">
+<meta property="og:site_name" content="Rent Calculator Nigeria">
+<meta property="og:url" content="https://rent-calculator-nigeria.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rent Calculator Nigeria — Total Move-In Cost">
+<meta name="twitter:description" content="Work out the full cash needed to move into a Nigerian rental: advance, agency, legal, caution, service charge and monthly equivalent.">
+<meta name="twitter:image" content="https://rent-calculator-nigeria.pages.dev/og.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M14 32 32 15l18 17' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M20 29v19h24V29' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='4' fill='%23fff'/%3E%3Cpath d='M32 42v6' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Theme before paint: saved choice wins, otherwise the phone/system setting. Only the theme is stored — never financial inputs. */
+(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Rent Calculator Nigeria","url":"https://rent-calculator-nigeria.pages.dev/"},
+{"@type":"WebSite","name":"Rent Calculator Nigeria","url":"https://rent-calculator-nigeria.pages.dev/"},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rent-calculator-nigeria.pages.dev/"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does it cost to move into a rented house in Nigeria?","acceptedAnswer":{"@type":"Answer","text":"Usually more than the rent itself. Add advance rent, agency fee, legal/agreement fee, a refundable caution deposit and the first year of service charge. In Lagos the total is often about 130–150% of one year's rent before any second year of advance."}},
+{"@type":"Question","name":"Are agency and legal fees charged on one year's rent or on the total advance?","acceptedAnswer":{"@type":"Answer","text":"Market custom is a percentage of one year's rent, so this calculator uses that base and states it on the page. Always check your own quote, because some agents charge on the total amount collected. In Lagos, LASRERA caps agency fees at 10% of total rent collected."}},
+{"@type":"Question","name":"Is the caution deposit refundable?","acceptedAnswer":{"@type":"Answer","text":"Yes. A caution deposit is held against damage or unpaid bills and should be refunded when you leave, subject to your agreement. This calculator shows it separately from non-refundable costs, but includes it in the cash you need on day one."}},
+{"@type":"Question","name":"Can a Lagos landlord demand two years' rent in advance from a new tenant?","acceptedAnswer":{"@type":"Answer","text":"In most of Lagos, no. Section 4 of the Tenancy Law of Lagos State 2011 caps advance rent for a new tenant at one year, except in Apapa, Ikeja GRA, Ikoyi and Victoria Island. Rules differ in other states."}},
+{"@type":"Question","name":"What percentage of my income should rent take?","acceptedAnswer":{"@type":"Answer","text":"A common budgeting rule of thumb is to keep rent plus service charge at or below 30% of monthly take-home pay. It is a guideline borrowed from US housing practice, not a Nigerian legal limit."}},
+{"@type":"Question","name":"Does paying rent give any tax relief in Nigeria?","acceptedAnswer":{"@type":"Answer","text":"Employees may claim rent relief against PAYE under the Nigeria Tax Act 2025: 20% of rent paid, capped at ₦500,000 a year. Keep rent receipts and check the PAYE calculator for the tax side."}}
+]}
+]}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fff;--fg:#000;--muted:#444;--card:#fff;--line:#000;--soft:#f4f4f4;--btn:#000;--btnfg:#fff;--focus:#000}
+html[data-theme="dark"]{--bg:#000;--fg:#fff;--muted:#cfcfcf;--card:#0a0a0a;--line:#fff;--soft:#161616;--btn:#fff;--btnfg:#000;--focus:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;padding-bottom:112px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+header.site{border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:40}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.05rem;min-width:0}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{flex:0 0 auto;width:42px;height:42px;border:1.5px solid var(--line);border-radius:14px}
+.theme-btn{min-width:48px;min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.theme-btn svg{width:22px;height:22px}
+html[data-theme="light"] .icon-sun{display:none}
+html[data-theme="dark"] .icon-moon{display:none}
+.ad-slot{margin:18px auto;border:1.5px dashed var(--muted);color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:var(--soft);max-width:100%;overflow:hidden}
+.ad-leaderboard{width:min(728px,100%);height:90px}
+.ad-rectangle{width:min(300px,100%);height:250px}
+.ad-mobile{width:min(320px,100%);height:50px}
+.ad-rail{position:fixed;top:110px;width:160px;height:600px;margin:0;z-index:5;display:none}
+.ad-rail-left{left:10px}.ad-rail-right{right:10px}
+@media(min-width:1420px){.ad-rail{display:flex}}
+@media(max-width:760px){.ad-leaderboard{height:50px;width:min(320px,100%)}body{padding-bottom:76px}}
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:1.08rem;color:var(--muted);max-width:46rem;margin:0 0 22px}
+.calc-card{border:2px solid var(--line);border-radius:20px;background:var(--card);padding:22px;box-shadow:8px 8px 0 var(--line)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:820px){.calc-grid{grid-template-columns:1fr}.calc-card{padding:18px;box-shadow:5px 5px 0 var(--line)}}
+.field{margin-bottom:16px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.hint{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+input,select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;padding:10px 12px}
+.inline-2{display:grid;grid-template-columns:1fr 150px;gap:10px}
+@media(max-width:430px){.inline-2{grid-template-columns:1fr 118px}}
+.result{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--soft);align-self:start}
+.result h2{margin:0 0 4px;font-size:1rem;text-transform:uppercase;letter-spacing:.08em}
+.total{font-size:clamp(1.8rem,6vw,2.5rem);font-weight:900;line-height:1.15;margin:2px 0 4px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.split div{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.split strong{display:block;font-size:1.02rem;overflow-wrap:anywhere}
+.split span{font-size:.84rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.97rem}
+th,td{padding:8px 0;border-bottom:1px solid var(--muted);text-align:left;vertical-align:top}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+tr.grand td{font-weight:900;border-bottom:2px solid var(--line)}
+.formula{font-size:.9rem;color:var(--muted);margin-top:12px}
+.warn{border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:22px 0;background:var(--soft)}
+.warn h2{margin-top:0;font-size:1.15rem}
+.warn .flag{display:none;font-weight:800;margin-top:10px}
+.warn.show-flag .flag{display:block}
+section.block{padding:26px 0 4px}
+section.block>h2{font-size:clamp(1.45rem,4.5vw,2rem);margin:0 0 14px;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+.card{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;counter-reset:step}
+.step{border:2px solid var(--line);border-radius:16px;padding:18px}
+.step::before{counter-increment:step;content:counter(step);display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnfg);align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+.step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted)}
+details{border:2px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:12px;background:var(--card)}
+summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:48px}
+details p{margin:0 0 14px;color:var(--muted)}
+.sources li{margin-bottom:8px;overflow-wrap:anywhere}
+.disclaimer{border:2px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--muted);margin:22px 0}
+footer.site{background:#000;color:#fff;margin-top:36px;padding:34px 0 30px}
+footer.site a{color:#fff}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px}
+footer.site h2,footer.site h3{margin:0 0 10px;font-size:1rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:8px}
+.footer-brand{display:flex;gap:11px;align-items:center;font-weight:800;margin-bottom:10px}
+.small{font-size:.88rem;color:#d8d8d8}
+.sticky-ad{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:50;width:min(728px,100%);margin:0;border-bottom:none;background:var(--soft)}
+@media(max-width:760px){.sticky-ad{width:min(320px,100%)}}
+.sticky-ad .ad-inner{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.ad-close{position:absolute;top:2px;right:2px;min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:1rem;line-height:1;padding:0}
+.sticky-ad[hidden]{display:none}
+.error{color:var(--fg);font-weight:700;display:none;margin-top:10px}
+.error.show{display:block}
+</style>
+</head>
+<body>
+<!-- Ad slot 1 of 13: header leaderboard -->
+<div class="ad-slot ad-leaderboard" data-ad-size="728x90" data-ad-size-mobile="320x50" data-ad-slot="header-leaderboard" aria-hidden="true">Advertisement</div>
+<!-- Ad slot 11 of 13: desktop left rail -->
+<div class="ad-slot ad-rail ad-rail-left" data-ad-size="160x600" data-ad-slot="left-rail" aria-hidden="true">Advertisement</div>
+<!-- Ad slot 12 of 13: desktop right rail -->
+<div class="ad-slot ad-rail ad-rail-right" data-ad-size="160x600" data-ad-slot="right-rail" aria-hidden="true">Advertisement</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="./" aria-label="Rent Calculator Nigeria home">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Rent Calculator Nigeria logo"><rect width="64" height="64" rx="14" fill="#000"/><path d="M14 32 32 15l18 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 29v19h24V29" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="38" r="4" fill="#fff"/><path d="M32 42v6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>Rent Calculator Nigeria</span>
+    </a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Nigeria · Total move-in cost</p>
+    <h1>Rent Calculator Nigeria</h1>
+    <p class="lede">The rent is only part of the bill. Add advance rent, agency and legal fees, the refundable caution deposit and service charge to see the full cash you need before you collect the keys. Example values are pre-filled — change them to your own quote.</p>
+
+    <div class="calc-card">
+      <div class="calc-grid">
+        <form id="rentForm" novalidate>
+          <div class="field">
+            <label for="annualRent">Annual rent (₦ per year)</label>
+            <input id="annualRent" name="annualRent" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="1800000" required>
+            <p class="hint">If you were quoted monthly, multiply by 12.</p>
+          </div>
+          <div class="field">
+            <label for="yearsAdvance">Years of rent demanded in advance</label>
+            <input id="yearsAdvance" name="yearsAdvance" type="text" autocomplete="off" inputmode="decimal" min="0" step="0.5" value="1" required>
+            <p class="hint">Use 0.5 for six months. See the Lagos warning below before paying more than one year.</p>
+          </div>
+          <div class="field">
+            <label for="agencyPct">Agency fee (% of one year's rent)</label>
+            <input id="agencyPct" name="agencyPct" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="10">
+            <p class="hint">Typical asks are around 10%, sometimes 15–20%. There is no single national legal rate.</p>
+          </div>
+          <div class="field">
+            <label for="legalPct">Legal / agreement fee (% of one year's rent)</label>
+            <input id="legalPct" name="legalPct" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="10">
+            <p class="hint">Commonly quoted around 5–10%.</p>
+          </div>
+          <div class="field">
+            <label for="cautionValue">Caution deposit (refundable)</label>
+            <div class="inline-2">
+              <input id="cautionValue" name="cautionValue" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="10">
+              <select id="cautionMode" name="cautionMode" aria-label="Caution deposit entered as percent or naira">
+                <option value="percent" selected>% of annual rent</option>
+                <option value="flat">Flat ₦ amount</option>
+              </select>
+            </div>
+            <p class="hint">Often 5–10% of annual rent, sometimes one month's rent. Get refund terms in writing.</p>
+          </div>
+          <div class="field">
+            <label for="serviceCharge">Service charge (₦ per year)</label>
+            <input id="serviceCharge" name="serviceCharge" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="150000">
+            <p class="hint">First year only is included in move-in cash. Enter 0 if none.</p>
+          </div>
+          <div class="field">
+            <label for="otherFees">Other one-off fees (₦)</label>
+            <input id="otherFees" name="otherFees" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="0">
+            <p class="hint">Inspection, agreement copies or estate charges — only what you were actually quoted.</p>
+          </div>
+          <div class="field">
+            <label for="monthlyIncome">Monthly take-home pay (₦, optional)</label>
+            <input id="monthlyIncome" name="monthlyIncome" type="text" autocomplete="off" inputmode="decimal" min="0" step="any" value="600000">
+            <p class="hint">Used only for the affordability check. Clear it to hide that result. Nothing you type is stored or sent anywhere.</p>
+          </div>
+          <p class="error" id="formError" role="alert"></p>
+        </form>
+
+        <div class="result" aria-label="Rent calculation results">
+          <h2>Total cash to move in</h2>
+          <p class="total" id="totalMoveIn" aria-live="polite">₦0.00</p>
+          <div class="split">
+            <div><span>Non-refundable</span><strong id="nonRefundable">₦0.00</strong></div>
+            <div><span>Refundable caution</span><strong id="refundable">₦0.00</strong></div>
+          </div>
+          <table>
+            <tbody id="breakdown"></tbody>
+          </table>
+          <p class="formula" id="affordability"></p>
+          <p class="formula"><strong>Fee base:</strong> agency and legal percentages are calculated on <strong>one year's rent</strong>, which is market custom — check your quote, because some agents charge on the total amount collected.</p>
+          <p class="formula">Move-in = advance rent + agency + legal + caution + first-year service charge + other fees.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Ad slot 2 of 13: hero rectangle -->
+    <div class="ad-slot ad-rectangle" data-ad-size="300x250" data-ad-slot="hero-rectangle" aria-hidden="true">Advertisement</div>
+  </section>
+
+  <aside class="warn" id="lagosWarning">
+    <h2>Lagos warning — read before paying advance rent</h2>
+    <p>In most of Lagos, section 4 of the <strong>Tenancy Law of Lagos State 2011</strong> caps advance rent for a <strong>new tenant at one year</strong> (sitting monthly tenants: six months; sitting yearly tenants: one year). Demanding, receiving, offering or paying more is an offence. The law does not apply in Apapa, Ikeja GRA, Ikoyi and Victoria Island.</p>
+    <p>Agency fees in Lagos are separately capped by the LASRERA Law 2021 at <strong>10% of total rent collected</strong> (15% combined where several permit holders are involved), and agents must be LASRERA-registered. That cap is on the total collected, which can differ from the one-year fee base used above — check which base your agent is using.</p>
+    <p>A Lagos bill passed on 4 December 2026 would cut the agency cap to 5% of one year's rent, but the governor's assent was <strong>unconfirmed as at 30 December 2026</strong>, so it was not yet law when this page was checked. Rules in Abuja and other states differ; there is no single national fee rate.</p>
+    <p class="flag" id="advanceFlag">You entered more than one year in advance. In most of Lagos, demanding that from a new tenant would breach the Tenancy Law 2011.</p>
+  </aside>
+
+  <!-- Ad slot 3 of 13: in-feed rectangle -->
+  <div class="ad-slot ad-rectangle" data-ad-size="300x250" data-ad-slot="in-feed-1" aria-hidden="true">Advertisement</div>
+
+  <section class="block" aria-labelledby="guideHeading">
+    <h2 id="guideHeading">What Nigerian tenants actually pay</h2>
+    <div class="cards">
+      <article class="card"><h3>Fees sit on top of rent</h3><p>Agency around 10% and legal around 5–10% of one year's rent are common asks, so a ₦1.8m flat can need about ₦2.49m in cash once caution and service charge are added.</p></article>
+      <article class="card"><h3>Caution is your money</h3><p>The caution deposit is refundable against damage or unpaid bills. Count it in day-one cash, but never treat it as a cost — and get the refund conditions and receipts in your agreement.</p></article>
+      <article class="card"><h3>Check the fee base</h3><p>“10% agency” means very different money on one year's rent versus two years collected. Ask every agent, in writing: percentage of what, paid to whom, receipt from whom?</p></article>
+      <article class="card"><h3>Service charge repeats</h3><p>Unlike agency and legal fees, service charge comes back every year. Judge affordability on rent plus service charge, not rent alone.</p></article>
+    </div>
+  </section>
+
+  <!-- Ad slot 4 of 13: in-feed leaderboard -->
+  <div class="ad-slot ad-leaderboard" data-ad-size="728x90" data-ad-size-mobile="320x50" data-ad-slot="in-feed-2" aria-hidden="true">Advertisement</div>
+
+  <section class="block" aria-labelledby="howHeading">
+    <h2 id="howHeading">How it works</h2>
+    <div class="steps">
+      <article class="step"><h3>Enter the quote</h3><p>Annual rent, years demanded, agency and legal percentages, caution, service charge and any other one-off fee.</p></article>
+      <article class="step"><h3>See the real total</h3><p>Advance and every fee are itemised, then split into non-refundable cost and refundable caution deposit.</p></article>
+      <article class="step"><h3>Check affordability</h3><p>Monthly equivalent rent, monthly cost with service charge, and rent-to-income against the 30% budgeting guideline.</p></article>
+    </div>
+  </section>
+
+  <!-- Ad slot 5 of 13: in-feed mobile banner -->
+  <div class="ad-slot ad-mobile" data-ad-size="320x50" data-ad-slot="in-feed-3" aria-hidden="true">Advertisement</div>
+
+  <section class="block" aria-labelledby="exampleHeading">
+    <h2 id="exampleHeading">Worked examples</h2>
+    <div class="cards">
+      <article class="card"><h3>Lagos, one year</h3><p>Rent ₦1,800,000; agency 10% (₦180,000); legal 10% (₦180,000); caution 10% (₦180,000 refundable); service charge ₦150,000. Move-in total <strong>₦2,490,000</strong> — ₦2,310,000 non-refundable plus ₦180,000 refundable. Monthly rent ₦150,000, or ₦162,500 with service charge: 27.1% of ₦600,000 take-home pay.</p></article>
+      <article class="card"><h3>Two years demanded</h3><p>Rent ₦3,000,000 a year with two years advance (₦6,000,000), agency 10% (₦300,000), legal 5% (₦150,000), caution 10% (₦300,000) and service charge ₦300,000 needs <strong>₦7,050,000</strong> upfront. Monthly equivalent is still ₦250,000 — the advance changes cash timing, not the rent. In most of Lagos that demand to a new tenant would breach the Tenancy Law.</p></article>
+    </div>
+  </section>
+
+  <!-- Ad slot 6 of 13: in-feed rectangle -->
+  <div class="ad-slot ad-rectangle" data-ad-size="300x250" data-ad-slot="in-feed-4" aria-hidden="true">Advertisement</div>
+
+  <section class="block" aria-labelledby="faqHeading">
+    <h2 id="faqHeading">Frequently asked questions</h2>
+    <details><summary>How much does it cost to move into a rented house in Nigeria?</summary><p>Usually more than the rent itself. Add advance rent, agency fee, legal/agreement fee, a refundable caution deposit and the first year of service charge. In Lagos the total is often about 130–150% of one year's rent before any second year of advance.</p></details>
+    <details><summary>Are agency and legal fees charged on one year's rent or on the total advance?</summary><p>Market custom is a percentage of one year's rent, so this calculator uses that base and states it on the page. Always check your own quote, because some agents charge on the total amount collected. In Lagos, LASRERA caps agency fees at 10% of total rent collected.</p></details>
+    <details><summary>Is the caution deposit refundable?</summary><p>Yes. A caution deposit is held against damage or unpaid bills and should be refunded when you leave, subject to your agreement. This calculator shows it separately from non-refundable costs, but includes it in the cash you need on day one.</p></details>
+    <details><summary>Can a Lagos landlord demand two years' rent in advance from a new tenant?</summary><p>In most of Lagos, no. Section 4 of the Tenancy Law of Lagos State 2011 caps advance rent for a new tenant at one year, except in Apapa, Ikeja GRA, Ikoyi and Victoria Island. Rules differ in other states.</p></details>
+    <details><summary>What percentage of my income should rent take?</summary><p>A common budgeting rule of thumb is to keep rent plus service charge at or below 30% of monthly take-home pay. It is a guideline borrowed from US housing practice, not a Nigerian legal limit.</p></details>
+    <details><summary>Does paying rent give any tax relief in Nigeria?</summary><p>Employees may claim rent relief against PAYE under the Nigeria Tax Act 2025: 20% of rent paid, capped at ₦500,000 a year. Keep rent receipts and see our <a href="https://paye-calculator-nigeria.pages.dev/" rel="noopener">PAYE Calculator Nigeria</a> for the tax side.</p></details>
+  </section>
+
+  <!-- Ad slot 7 of 13: pre-sources leaderboard -->
+  <div class="ad-slot ad-leaderboard" data-ad-size="728x90" data-ad-size-mobile="320x50" data-ad-slot="pre-sources" aria-hidden="true">Advertisement</div>
+
+  <section class="block" aria-labelledby="sourcesHeading">
+    <h2 id="sourcesHeading">Sources</h2>
+    <ul class="sources">
+      <li><a href="https://lagosstate.gov.ng/news/Housing%20and%20Lands/view/685588c05e4c9d6cecaa165a" target="_blank" rel="noopener">Lagos State Government / LASRERA — agency fee announcement</a></li>
+      <li><a href="https://namlasuniosun.org/preview/tenancy-law" target="_blank" rel="noopener">Tenancy Law of Lagos State 2011 (full text)</a></li>
+      <li><a href="https://shareroom.ng/guides/renting-rules-lagos" target="_blank" rel="noopener">Renting rules in Lagos — secondary guide</a></li>
+      <li><a href="https://propertypro.ng/blog/estate-agents-and-agency-fees-in-nigeria/" target="_blank" rel="noopener">Estate agents and agency fees in Nigeria — PropertyPro</a></li>
+      <li><a href="https://propertydome.com/lagos-passed-the-tenancy-bill-it-is-not-law-yet/" target="_blank" rel="noopener">Lagos tenancy bill status — PropertyDome</a></li>
+    </ul>
+    <p class="hint">Rules and fee practice checked 30 December 2026. Re-check the Lagos bill's assent status before relying on the 5% agency cap.</p>
+  </section>
+
+  <!-- Ad slot 8 of 13: after-sources rectangle -->
+  <div class="ad-slot ad-rectangle" data-ad-size="300x250" data-ad-slot="after-sources" aria-hidden="true">Advertisement</div>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> Agency, legal, caution and service-charge amounts are market practice and negotiation, not a single national legal rate — confirm every fee in writing before paying. In most of Lagos, demanding more than one year's rent in advance from a new tenant breaks the Tenancy Law 2011; rules differ by state and area. Get receipts and refund terms for caution deposits in your agreement. This calculator is general information, not legal advice.
+  </div>
+
+  <!-- Ad slot 9 of 13: pre-footer mobile banner -->
+  <div class="ad-slot ad-mobile" data-ad-size="320x50" data-ad-slot="pre-footer" aria-hidden="true">Advertisement</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <!-- Ad slot 10 of 13: footer leaderboard -->
+    <div class="ad-slot ad-leaderboard" data-ad-size="728x90" data-ad-size-mobile="320x50" data-ad-slot="footer-leaderboard" aria-hidden="true">Advertisement</div>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Rent Calculator Nigeria logo"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M14 32 32 15l18 17" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 29v19h24V29" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="38" r="4" fill="#000"/><path d="M32 42v6" stroke="#000" stroke-width="4" stroke-linecap="round"/></svg>
+          <span>Rent Calculator Nigeria</span>
+        </div>
+        <p class="small">Free total move-in cost calculator for Nigerian tenants. Your inputs never leave your phone.</p>
+      </div>
+      <nav aria-label="More Nigeria calculators">
+        <h3>More Nigeria calculators</h3>
+        <ul>
+          <li><a href="https://paye-calculator-nigeria.pages.dev/" rel="noopener">PAYE Calculator Nigeria</a></li>
+          <li><a href="https://electricity-bill-calculator-nigeria.pages.dev/" rel="noopener">Electricity Bill Calculator Nigeria</a></li>
+          <li><a href="https://generator-fuel-cost-calculator-nigeria.pages.dev/" rel="noopener">Generator Fuel Cost Calculator Nigeria</a></li>
+          <li><a href="https://salary-calculator-nigeria.pages.dev/" rel="noopener">Salary Calculator Nigeria</a></li>
+          <li><a href="https://loan-calculator-nigeria.pages.dev/" rel="noopener">Loan Calculator Nigeria</a></li>
+          <li><a href="https://vat-calculator-nigeria.pages.dev/" rel="noopener">VAT Calculator Nigeria</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Before you pay</h3>
+        <ul>
+          <li>Confirm the fee base in writing.</li>
+          <li>Ask for LASRERA registration in Lagos.</li>
+          <li>Get receipts for every payment.</li>
+          <li>Put caution refund terms in the agreement.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">© 2026 Rent Calculator Nigeria. General information only, not legal or financial advice.</p>
+  </div>
+</footer>
+
+<!-- Ad slot 13 of 13: sticky bottom banner -->
+<div class="ad-slot ad-leaderboard sticky-ad" data-ad-size="728x90" data-ad-size-mobile="320x50" data-ad-slot="sticky-bottom" id="stickyAd">
+  <div class="ad-inner"><span aria-hidden="true">Advertisement</span>
+    <button class="ad-close" id="stickyAdClose" type="button" aria-label="Close advertisement">×</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var fmt=new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',minimumFractionDigits:2,maximumFractionDigits:2});
+function money(n){return fmt.format(Math.round((n+Number.EPSILON)*100)/100);}
+function num(id){var el=document.getElementById(id);var v=parseFloat(String(el.value).replace(/,/g,''));if(!isFinite(v)||v<0)return 0;return Math.min(v,1e12);}
+function pct(id){return Math.min(num(id),1000);}
+
+function calculate(){
+  var rent=num('annualRent');
+  var years=Math.min(num('yearsAdvance'),50);
+  var agency=rent*pct('agencyPct')/100;
+  var legal=rent*pct('legalPct')/100;
+  var cautionMode=document.getElementById('cautionMode').value;
+  var caution=cautionMode==='flat'?num('cautionValue'):rent*pct('cautionValue')/100;
+  var service=num('serviceCharge');
+  var other=num('otherFees');
+  var income=num('monthlyIncome');
+  var advance=rent*years;
+  var nonRefundable=advance+agency+legal+service+other;
+  var total=nonRefundable+caution;
+  var monthlyRent=rent/12;
+  var monthlyWithService=(rent+service)/12;
+  var spread=years>0?total/(years*12):0;
+  var ratio=income>0?(monthlyWithService/income)*100:null;
+
+  document.getElementById('totalMoveIn').textContent=money(total);
+  document.getElementById('nonRefundable').textContent=money(nonRefundable);
+  document.getElementById('refundable').textContent=money(caution);
+
+  var rows=[
+    ['Advance rent ('+(years%1===0?years.toFixed(0):years)+' year'+(years===1?'':'s')+')',advance],
+    ['Agency fee',agency],
+    ['Legal / agreement fee',legal],
+    ['Caution deposit (refundable)',caution],
+    ['Service charge (first year)',service],
+    ['Other one-off fees',other],
+    ['Non-refundable subtotal',nonRefundable],
+    ['Refundable subtotal',caution],
+    ['Total cash to move in',total],
+    ['Monthly equivalent rent',monthlyRent],
+    ['Monthly rent + service charge',monthlyWithService],
+    ['Move-in cash spread per month of advance',spread]
+  ];
+  var html='';
+  rows.forEach(function(r,i){
+    var cls=(i===8)?' class="grand"':'';
+    html+='<tr'+cls+'><td>'+r[0]+'</td><td>'+money(r[1])+'</td></tr>';
+  });
+  document.getElementById('breakdown').innerHTML=html;
+
+  var aff=document.getElementById('affordability');
+  if(ratio===null){
+    aff.textContent='Add monthly take-home pay to see the rent-to-income check.';
+  }else{
+    var band=ratio<=30?'within the 30% budgeting guideline':(ratio<=40?'above the 30% budgeting guideline — tight for most budgets':'well above the 30% budgeting guideline — high housing-cost burden');
+    var needed=monthlyWithService/0.30;
+    aff.innerHTML='<strong>Rent-to-income: '+ratio.toFixed(1)+'%</strong> of take-home pay (rent + service charge) — '+band+'. The 30% figure is a budgeting rule of thumb, <strong>not a Nigerian legal limit</strong>. Take-home pay needed to sit exactly at 30%: '+money(needed)+' a month.';
+  }
+
+  var err=document.getElementById('formError');
+  var msgs=[];
+  if(rent<=0)msgs.push('Enter an annual rent above ₦0.');
+  if(years<=0)msgs.push('Enter how many years of rent are demanded in advance.');
+  if(pct('agencyPct')>100||pct('legalPct')>100||(cautionMode==='percent'&&pct('cautionValue')>100))msgs.push('A fee above 100% of annual rent looks like a typing error — check it.');
+  err.textContent=msgs.join(' ');
+  err.className='error'+(msgs.length?' show':'');
+
+  document.getElementById('lagosWarning').className='warn'+(years>1?' show-flag':'');
+}
+
+['annualRent','yearsAdvance','agencyPct','legalPct','cautionValue','cautionMode','serviceCharge','otherFees','monthlyIncome'].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener('input',calculate);
+  el.addEventListener('change',calculate);
+});
+document.getElementById('rentForm').addEventListener('submit',function(e){e.preventDefault();calculate();});
+
+document.getElementById('themeToggle').addEventListener('click',function(){
+  var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem('theme',next);}catch(e){} this.setAttribute('aria-pressed',next==='dark'?'true':'false');
+});
+document.getElementById('stickyAdClose').addEventListener('click',function(){
+  document.getElementById('stickyAd').hidden=true;
+  document.body.style.paddingBottom='0';
+});
+document.getElementById('themeToggle').setAttribute('aria-pressed',document.documentElement.getAttribute('data-theme')==='dark'?'true':'false');
+calculate();
+})();
+</script>
+</body>
+</html>
