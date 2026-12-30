@@ -78,8 +78,8 @@ Financial inputs are never stored or sent; only the light/dark theme choice is k
 ## TODOs before launch
 - [ ] Replace placeholder URL everywhere if Cloudflare assigns a suffixed subdomain.
 - [ ] Insert the single Google Search Console verification meta tag (HTML comment marks the spot; do not invent).
-- [ ] Replace 13 ad placeholders with Zain's own Adsterra banner codes via same-origin ad-frame (method section 9);
-      clean banners only — adult/popunder/social/native/push/smartlink OFF. Never click ads.
 - [ ] Re-check Lagos tenancy bill assent (5% agency cap) and update warning + date stamp.
 - [ ] Live mobile (390px) verification after deploy: toggle, calculator, slots, no overflow (method "done" rule).
 - [ ] Confirm the other six cross-linked sites are live before Search Console submission.
+
+- Ads implemented locally 2026-12-30: real Adsterra clean banner units (728x90/300x250/320x50/160x600) in all 13 slots via same-origin `ad-frame.html` (key/size whitelist validation). Pending: push, deploy, live verification. Note: Adsterra has no finance category (Other used) and no gambling blocklist control was found; adult ads OFF. Gambling is not claimed blocked.
